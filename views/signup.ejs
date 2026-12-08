@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <% title = "Signup" %>
+
+<div style="display:flex;gap:18px;align-items:center;">
+  <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(90deg,#ecfeff,#eef2ff);display:flex;align-items:center;justify-content:center;font-weight:800;color:#111;">TD</div>
+  <div>
+    <h2 style="margin:0 0 6px 0;">Create account</h2>
+    <div class="small">Join and keep your day organized ✨</div>
+  </div>
+</div>
+
+<form method="POST" action="/signup" style="margin-top:16px;display:flex;flex-direction:column;gap:12px;">
+  <input name="name" type="text" placeholder="Username" required
+         style="padding:12px;border-radius:10px;border:1px solid #eef2ff;outline:none;background:white;"/>
+  <input name="email" type="email" placeholder="Email" required
+         style="padding:12px;border-radius:10px;border:1px solid #eef2ff;outline:none;background:white;"/>
+  <input name="password" type="password" placeholder="Password" required
+         style="padding:12px;border-radius:10px;border:1px solid #eef2ff;outline:none;background:white;"/>
+  <button type="submit" style="padding:12px;border-radius:12px;border:none;background:linear-gradient(90deg,#06b6d4,#6366f1);color:white;font-weight:700;cursor:pointer;">Signup</button>
+</form>
+
+<p style="color:red;margin-top:8px"><%= error || "" %></p>
+
+<div style="margin-top:12px;">
+  <a href="/login">Already have an account? Login</a>
+</div>
+
+</body>
+</html>

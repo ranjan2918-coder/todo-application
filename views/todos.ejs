@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <% title = "Your Todos" %>
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+  <div style="display:flex;gap:12px;align-items:center;">
+    <div style="width:48px;height:48px;border-radius:10px;background:rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center;font-weight:700;">TD</div>
+    <div>
+      <div style="font-size:18px;font-weight:600">Colorful Todos</div>
+      <div class="small">Simple. Clean. Happy UI ✨</div>
+    </div>
+  </div>
+  <div class="small">Hi, <strong><%= user?.name || 'User' %></strong></div>
+</div>
+
+<div style="background:linear-gradient(180deg, rgba(255,255,255,0.98), #fff); padding:16px; border-radius:12px;">
+  <!-- ADD FORM: input visible and button not full-width -->
+  <form class="add" method="POST" action="/todos" style="display:flex;gap:12px;align-items:center;margin-bottom:18px;">
+    <input class="input" name="task" placeholder="Add a new task..." required
+           style="flex:1; padding:12px 14px; border-radius:12px; border:1px solid #eaeef7; font-size:15px; outline:none; box-shadow:0 6px 20px rgba(99,102,241,0.06); background:white;" />
+    <button class="primary" type="submit"
+            style="min-width:140px;padding:11px 16px;border-radius:12px;border:none;cursor:pointer;background:linear-gradient(90deg,#6366f1,#06b6d4);color:white;font-weight:700;box-shadow:0 10px 28px rgba(3,7,18,0.12);">
+      Add Task
+    </button>
+  </form>
+
+  <ul style="list-style:none;padding:0;margin:0;display:grid;gap:12px;">
+    <% if (!todos || todos.length === 0) { %>
+      <li style="padding:12px;border-radius:10px;background:#f8fafc;color:var(--muted)">No tasks yet — add something fun 🎉</li>
+    <% } %>
+
+    <% todos.forEach(todo => { %>
+      <li style="display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;background:#fff;border:1px solid rgba(0,0,0,0.03);">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+          <form method="POST" action="/todos/toggle/<%= todo._id %>" style="margin:0;">
+            <input type="checkbox" onchange="this.form.submit()" <%= todo.completed ? 'checked' : '' %> 
+                   style="width:18px;height:18px;cursor:pointer;accent-color:#6366f1" />
+          </form>
+
+          <div style="font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:580px; <%= todo.completed ? 'text-decoration:line-through;color:#9aa0ac' : '' %>">
+            <%= todo.task %>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center;">
+          <!-- inline edit toggles via small JS below -->
+          <button type="button" onclick="toggleEdit('<%= todo._id %>')"
+                  style="padding:8px 10px;border-radius:8px;border:none;background:linear-gradient(90deg,#fde68a,#fca5a5);cursor:pointer;font-weight:700;">
+            Edit
+          </button>
+
+          <form method="POST" action="/todos/delete/<%= todo._id %>" style="margin:0;">
+            <button type="submit" style="padding:8px 10px;border-radius:8px;border:none;background:linear-gradient(90deg,#fecaca,#fb7185);cursor:pointer;font-weight:700;">Delete</button>
+          </form>
+        </div>
+      </li>
+
+      <!-- hidden edit row -->
+      <li id="edit-row-<%= todo._id %>" style="display:none;padding:12px;border-radius:10px;background:#fff;border:1px solid rgba(0,0,0,0.03);">
+        <form method="POST" action="/todos/edit/<%= todo._id %>" style="display:flex;gap:8px;align-items:center;margin:0;">
+          <input name="task" required value="<%= todo.task.replace(/"/g, '&quot;') %>" 
+                 style="flex:1;padding:10px;border-radius:10px;border:1px solid #e6e9ee;"/>
+          <button type="submit" style="padding:8px 12px;border-radius:8px;border:none;background:linear-gradient(90deg,#bbf7d0,#86efac);cursor:pointer;font-weight:700;">Save</button>
+          <button type="button" onclick="toggleEdit('<%= todo._id %>')" style="padding:8px 12px;border-radius:8px;border:none;background:#f3f4f6;cursor:pointer;">Cancel</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+
+  <div style="margin-top:12px;text-align:center;">
+    <a href="/logout" style="color:#6b7280;text-decoration:underline;">Logout</a>
+  </div>
+</div>
+
+<script>
+  function toggleEdit(id){
+    const row = document.getElementById('edit-row-' + id);
+    if(!row) return;
+    row.style.display = row.style.display === 'none' || row.style.display === '' ? 'block' : 'none';
+    
+    if(row.style.display === 'block'){ row.scrollIntoView({behavior:'smooth', block:'center'}); }
+  }
+</script>
+
+</body>
+</html>
